@@ -1,0 +1,191 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user profile storing isolated account metadata.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_-]+$",
+          "description": "Firebase Auth UID matching document ID."
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "description": "User display name."
+        },
+        "email": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 200,
+          "description": "User email address (isolated to owner only)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": ["uid", "displayName", "email", "createdAt", "updatedAt"]
+    },
+    "ServerConnection": {
+      "title": "ServerConnection",
+      "description": "Saved SSH server connection profile (credentials are never stored).",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_-]+$",
+          "description": "Owner user UID."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Human-readable server label."
+        },
+        "host": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 253,
+          "pattern": "^[a-zA-Z0-9.:\\-]+$",
+          "description": "Hostname or IP address."
+        },
+        "port": {
+          "type": "number",
+          "description": "SSH TCP port (1 to 65535)."
+        },
+        "username": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9._-]+$",
+          "description": "SSH login username."
+        },
+        "authType": {
+          "type": "string",
+          "enum": ["password", "privateKey"],
+          "description": "Preferred SSH authentication method."
+        },
+        "environment": {
+          "type": "string",
+          "enum": ["production", "staging", "development", "other"],
+          "description": "Server environment classification."
+        },
+        "accentColor": {
+          "type": "string",
+          "enum": ["cyan", "magenta", "emerald", "amber"],
+          "description": "Visual neon accent identifier."
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 300,
+          "description": "Optional operational notes."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": [
+        "ownerId",
+        "name",
+        "host",
+        "port",
+        "username",
+        "authType",
+        "environment",
+        "accentColor",
+        "notes",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SavedScript": {
+      "title": "SavedScript",
+      "description": "Reusable shell script saved by a user for execution over SSH.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_-]+$",
+          "description": "Owner user UID."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "description": "Short script title."
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 240,
+          "description": "Optional script summary."
+        },
+        "category": {
+          "type": "string",
+          "enum": ["system", "docker", "network", "deploy", "custom"],
+          "description": "Script category."
+        },
+        "content": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 8000,
+          "description": "Shell commands to run in the SSH session."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": [
+        "ownerId",
+        "title",
+        "description",
+        "category",
+        "content",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owner-only user profile document containing PII."
+    },
+    "/serverConnections/{connectionId}": {
+      "schema": { "$ref": "#/entities/ServerConnection" },
+      "description": "User-owned SSH server connection configurations."
+    },
+    "/savedScripts/{scriptId}": {
+      "schema": { "$ref": "#/entities/SavedScript" },
+      "description": "User-owned reusable shell scripts."
+    }
+  }
+}

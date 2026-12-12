@@ -1,0 +1,8 @@
+{
+  "name": "NeonShell",
+  "description": "Futuristisches SSH-Terminal mit Verbindungsmanager und gespeicherten Skripten im Neon-Dark-Design.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

@@ -1,0 +1,91 @@
+@import "tailwindcss";
+@import "@xterm/xterm/css/xterm.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Outfit", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    background-color: #06080f;
+    color: #e2e8f0;
+    font-family: var(--font-sans);
+    letter-spacing: 0.01em;
+  }
+
+  /* Custom futuristic dark neon scrollbars */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #080b14;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgba(0, 240, 255, 0.22);
+    border-radius: 3px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(0, 240, 255, 0.45);
+  }
+}
+
+/* Subtle futuristic background grid */
+.neon-grid-bg {
+  background-image:
+    radial-gradient(circle at 18% 0%, rgba(0, 240, 255, 0.07), transparent 42%),
+    radial-gradient(circle at 85% 100%, rgba(255, 42, 133, 0.06), transparent 45%),
+    linear-gradient(to right, rgba(148, 163, 184, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.035) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+}
+
+/* Active neon surface highlights */
+.neon-border-cyan {
+  border-color: rgba(0, 240, 255, 0.45);
+  box-shadow: 0 0 18px -4px rgba(0, 240, 255, 0.22);
+}
+
+.neon-border-magenta {
+  border-color: rgba(255, 42, 133, 0.45);
+  box-shadow: 0 0 18px -4px rgba(255, 42, 133, 0.22);
+}
+
+.neon-border-emerald {
+  border-color: rgba(0, 255, 157, 0.45);
+  box-shadow: 0 0 18px -4px rgba(0, 255, 157, 0.2);
+}
+
+.xterm {
+  height: 100%;
+  padding: 12px 14px;
+}
+
+.xterm-viewport::-webkit-scrollbar {
+  width: 6px;
+}
+
+.xterm-viewport::-webkit-scrollbar-thumb {
+  background: rgba(0, 240, 255, 0.22);
+  border-radius: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
